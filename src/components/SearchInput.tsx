@@ -18,6 +18,7 @@ export function SearchInput({ value, onChange }: SearchInputProps) {
   return (
     <input
       type="search"
+      aria-label="Search leagues"
       value={inputValue}
       onChange={(event) => {
         const next = event.target.value

@@ -54,6 +54,7 @@ export function DropdownFilter({ options, value, onChange }: DropdownFilterProps
       <button
         type="button"
         onClick={() => setIsOpen((open) => !open)}
+        aria-label="Filter by sport type"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={listboxId}
@@ -89,6 +90,11 @@ export function DropdownFilter({ options, value, onChange }: DropdownFilterProps
                 <button
                   type="button"
                   role="option"
+                  aria-label={
+                    option === ALL_SPORT_TYPE
+                      ? 'All sport types'
+                      : `Filter by ${option}`
+                  }
                   aria-selected={isSelected}
                   onClick={() => selectOption(option)}
                   className={`flex w-full min-h-11 items-center px-4 py-3 text-left text-sm transition active:bg-gray-100 ${

@@ -48,7 +48,7 @@ function App() {
 
   return (
     <main className="mx-auto max-w-2xl p-8">
-      <h1 className="mb-6 text-3xl font-semibold tracking-tight">Leagues</h1>
+      <h1 className="mb-6 text-3xl font-semibold tracking-tight">Sports Leagues</h1>
 
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1">

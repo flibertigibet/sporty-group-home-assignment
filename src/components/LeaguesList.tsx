@@ -46,8 +46,9 @@ function LeagueCard({
       <button
         type="button"
         onClick={() => onToggle(league.idLeague)}
-        className="flex w-full items-baseline justify-between gap-4 px-4 py-3 text-left hover:bg-gray-5"
+        className="flex w-full items-baseline justify-between gap-4 px-4 py-3 text-left hover:bg-gray-5 cursor-pointer"
         aria-expanded={isExpanded}
+        aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${league.strLeague}`}
       >
         <span className="font-medium">{league.strLeague}</span>
         <span className="text-sm text-gray-500">
