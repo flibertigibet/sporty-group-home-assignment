@@ -8,7 +8,11 @@ function firstSeason(seasons: Season[]): Season | null {
   if (seasons.length === 0) {
     return null
   }
-  return seasons[0]
+  const { strSeason, strBadge } = seasons[0]
+  return {
+    strSeason,
+    strBadge: strBadge || null,
+  }
 }
 
 export function useFetchBadges(leagueId: string | null) {
@@ -40,7 +44,7 @@ export function useFetchBadges(leagueId: string | null) {
         const first = firstSeason(data.seasons)
 
         if (!first) {
-          throw new Error('No badge found for this league')
+          throw new Error('No season found for this league')
         }
 
         setBadges((prev) => ({ ...prev, [id]: first }))

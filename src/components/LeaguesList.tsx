@@ -1,5 +1,29 @@
 import type { League, Season } from '../types'
 
+function BadgeFallback() {
+  return (
+    <div
+      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-gray-200 text-gray-400"
+      aria-hidden="true"
+    >
+      <svg
+        className="h-10 w-10"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M12 3l7 3v5c0 4.42-2.87 8.17-7 9-4.13-.83-7-4.58-7-9V6l7-3z"
+        />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4" />
+      </svg>
+    </div>
+  )
+}
+
 interface LeagueCardProps {
   league: League
   isExpanded: boolean
@@ -40,7 +64,7 @@ function LeagueCard({
           <div className="border-t border-gray-100 bg-gray-50 px-4 py-3">
             {badgeLoading && (
               <div
-                className="h-6 w-6 animate-spin rounded-full border-2 border-gray-300 border-t-indigo-600"
+                className="h-16 w-16 animate-spin rounded-full border-2 border-gray-300 border-t-indigo-600"
                 role="status"
                 aria-label="Loading badge"
               />
@@ -48,11 +72,15 @@ function LeagueCard({
             {badgeError && <p className="text-sm text-red-600">{badgeError}</p>}
             {season && (
               <div className="flex items-center gap-4">
-                <img
-                  src={season.strBadge}
-                  alt={`${league.strLeague} badge`}
-                  className="h-16 w-16 object-contain"
-                />
+                {season.strBadge ? (
+                  <img
+                    src={season.strBadge}
+                    alt={`${league.strLeague} badge`}
+                    className="h-16 w-16 shrink-0 object-contain"
+                  />
+                ) : (
+                  <BadgeFallback />
+                )}
                 <p className="text-sm text-gray-600">
                   Season: {season.strSeason}
                 </p>

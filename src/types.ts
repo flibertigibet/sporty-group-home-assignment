@@ -10,7 +10,7 @@ export interface LeaguesResponse {
 
 export interface Season {
   strSeason: string
-  strBadge: string
+  strBadge: string | null
 }
 
 export interface SeasonsResponse {
