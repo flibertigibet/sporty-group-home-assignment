@@ -1,6 +1,4 @@
-# Agent Instructions — Sports Leagues SPA
-
-Concise reference for design decisions in this codebase. Prefer extending existing patterns over introducing new abstractions.
+# I have used Cursor and vite to build this app. Detailed below are the instructions and design decisions taken while building the app.
 
 ## Mobile-first UI
 
